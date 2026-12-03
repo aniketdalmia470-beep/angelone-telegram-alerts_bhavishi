@@ -30,29 +30,13 @@
     "2026-12-03|PCT|SUPRIYA|140",
     "2026-12-03|PCT|TCS|10",
     "2026-12-03|PCT|TEMPSENS|70",
+    "2026-12-03|PCT|TEMPSENS|75",
     "2026-12-03|PCT|TONBO|20",
     "2026-12-03|PCT|VARROC|15",
     "2026-12-03|PCT|WELSPUNLIV|25",
-    "2026-12-03|PCT|WELSPUNLIV|75"
+    "2026-12-03|PCT|WELSPUNLIV|75",
+    "2026-12-03|SOLD|AAAF368129|ATLANTAELE|1->0"
   ],
-  "AACI043934|TTML": {
-    "account": "Roshan lal",
-    "stock": "TTML",
-    "qty": 357,
-    "avg": 38.81,
-    "ltp": 32.24,
-    "gain_pct": -16.93,
-    "milestone": 0
-  },
-  "AACI043934|SPACEINCUBA": {
-    "account": "Roshan lal",
-    "stock": "SPACEINCUBA",
-    "qty": 3400,
-    "avg": 0.0,
-    "ltp": 0.18,
-    "gain_pct": 0.0,
-    "milestone": 0
-  },
   "AACI043934|RBA": {
     "account": "Roshan lal",
     "stock": "RBA",
@@ -62,49 +46,22 @@
     "gain_pct": -7.83,
     "milestone": 0
   },
-  "AACI043934|HDIL-BZ": {
+  "AACI043934|MUKKA-BE": {
     "account": "Roshan lal",
-    "stock": "HDIL-BZ",
-    "qty": 150,
-    "avg": 1.56,
-    "ltp": 1.62,
-    "gain_pct": 3.85,
-    "milestone": 0
+    "stock": "MUKKA-BE",
+    "qty": 2500,
+    "avg": 23.78,
+    "ltp": 26.41,
+    "gain_pct": 11.06,
+    "milestone": 10
   },
-  "AACI043934|HDBFS": {
+  "AACI043934|SPACEINCUBA": {
     "account": "Roshan lal",
-    "stock": "HDBFS",
-    "qty": 524,
-    "avg": 616.52,
-    "ltp": 516.0,
-    "gain_pct": -16.3,
-    "milestone": 0
-  },
-  "AACI043934|ROUTE": {
-    "account": "Roshan lal",
-    "stock": "ROUTE",
-    "qty": 162,
-    "avg": 530.1,
-    "ltp": 420.45,
-    "gain_pct": -20.68,
-    "milestone": 0
-  },
-  "AACI043934|JPPOWER": {
-    "account": "Roshan lal",
-    "stock": "JPPOWER",
-    "qty": 100,
-    "avg": 17.75,
-    "ltp": 13.06,
-    "gain_pct": -26.42,
-    "milestone": 0
-  },
-  "AACI043934|JARO": {
-    "account": "Roshan lal",
-    "stock": "JARO",
-    "qty": 16,
-    "avg": 483.35,
-    "ltp": 384.2,
-    "gain_pct": -20.51,
+    "stock": "SPACEINCUBA",
+    "qty": 3400,
+    "avg": 0.0,
+    "ltp": 0.18,
+    "gain_pct": 0.0,
     "milestone": 0
   },
   "AACI043934|CLEAN": {
@@ -116,58 +73,13 @@
     "gain_pct": -10.17,
     "milestone": 0
   },
-  "AACI043934|CEIGALL": {
+  "AACI043934|JARO": {
     "account": "Roshan lal",
-    "stock": "CEIGALL",
-    "qty": 974,
-    "avg": 392.36,
-    "ltp": 377.0,
-    "gain_pct": -3.91,
-    "milestone": 0
-  },
-  "AACI043934|GKENERGY": {
-    "account": "Roshan lal",
-    "stock": "GKENERGY",
-    "qty": 98,
-    "avg": 142.82,
-    "ltp": 94.61,
-    "gain_pct": -33.76,
-    "milestone": 0
-  },
-  "AACI043934|HDFCLIFE": {
-    "account": "Roshan lal",
-    "stock": "HDFCLIFE",
-    "qty": 50,
-    "avg": 536.0,
-    "ltp": 574.5,
-    "gain_pct": 7.18,
-    "milestone": 5
-  },
-  "AACI043934|MUKKA-BE": {
-    "account": "Roshan lal",
-    "stock": "MUKKA-BE",
-    "qty": 2500,
-    "avg": 23.78,
-    "ltp": 26.41,
-    "gain_pct": 11.06,
-    "milestone": 10
-  },
-  "AACI043934|NTPC": {
-    "account": "Roshan lal",
-    "stock": "NTPC",
-    "qty": 1,
-    "avg": 338.45,
-    "ltp": 325.3,
-    "gain_pct": -3.89,
-    "milestone": 0
-  },
-  "AACI043934|VIKRAMSOLR": {
-    "account": "Roshan lal",
-    "stock": "VIKRAMSOLR",
-    "qty": 245,
-    "avg": 165.51,
-    "ltp": 140.74,
-    "gain_pct": -14.97,
+    "stock": "JARO",
+    "qty": 16,
+    "avg": 483.35,
+    "ltp": 384.2,
+    "gain_pct": -20.51,
     "milestone": 0
   },
   "AACI043934|IFCI": {
@@ -179,31 +91,112 @@
     "gain_pct": -26.09,
     "milestone": 0
   },
-  "AACI043592|EASEMYTRIP": {
-    "account": "Aniket",
-    "stock": "EASEMYTRIP",
-    "qty": 1900,
-    "avg": 6.85,
-    "ltp": 5.97,
-    "gain_pct": -12.85,
+  "AACI043934|HDFCLIFE": {
+    "account": "Roshan lal",
+    "stock": "HDFCLIFE",
+    "qty": 50,
+    "avg": 536.0,
+    "ltp": 574.5,
+    "gain_pct": 7.18,
+    "milestone": 5
+  },
+  "AACI043934|HDIL-BZ": {
+    "account": "Roshan lal",
+    "stock": "HDIL-BZ",
+    "qty": 150,
+    "avg": 1.56,
+    "ltp": 1.62,
+    "gain_pct": 3.85,
     "milestone": 0
   },
-  "AACI043592|TCS": {
+  "AACI043934|GKENERGY": {
+    "account": "Roshan lal",
+    "stock": "GKENERGY",
+    "qty": 98,
+    "avg": 142.82,
+    "ltp": 94.61,
+    "gain_pct": -33.76,
+    "milestone": 0
+  },
+  "AACI043934|TTML": {
+    "account": "Roshan lal",
+    "stock": "TTML",
+    "qty": 357,
+    "avg": 38.81,
+    "ltp": 32.24,
+    "gain_pct": -16.93,
+    "milestone": 0
+  },
+  "AACI043934|ROUTE": {
+    "account": "Roshan lal",
+    "stock": "ROUTE",
+    "qty": 162,
+    "avg": 530.1,
+    "ltp": 420.45,
+    "gain_pct": -20.68,
+    "milestone": 0
+  },
+  "AACI043934|VIKRAMSOLR": {
+    "account": "Roshan lal",
+    "stock": "VIKRAMSOLR",
+    "qty": 245,
+    "avg": 165.51,
+    "ltp": 140.74,
+    "gain_pct": -14.97,
+    "milestone": 0
+  },
+  "AACI043934|JPPOWER": {
+    "account": "Roshan lal",
+    "stock": "JPPOWER",
+    "qty": 100,
+    "avg": 17.75,
+    "ltp": 13.06,
+    "gain_pct": -26.42,
+    "milestone": 0
+  },
+  "AACI043934|NTPC": {
+    "account": "Roshan lal",
+    "stock": "NTPC",
+    "qty": 1,
+    "avg": 338.45,
+    "ltp": 325.3,
+    "gain_pct": -3.89,
+    "milestone": 0
+  },
+  "AACI043934|CEIGALL": {
+    "account": "Roshan lal",
+    "stock": "CEIGALL",
+    "qty": 974,
+    "avg": 392.36,
+    "ltp": 377.0,
+    "gain_pct": -3.91,
+    "milestone": 0
+  },
+  "AACI043934|HDBFS": {
+    "account": "Roshan lal",
+    "stock": "HDBFS",
+    "qty": 524,
+    "avg": 616.52,
+    "ltp": 516.0,
+    "gain_pct": -16.3,
+    "milestone": 0
+  },
+  "AACI043592|FCSSOFT": {
     "account": "Aniket",
-    "stock": "TCS",
-    "qty": 12,
-    "avg": 2221.1,
-    "ltp": 2508.0,
-    "gain_pct": 12.92,
-    "milestone": 10
+    "stock": "FCSSOFT",
+    "qty": 1000,
+    "avg": 1.54,
+    "ltp": 1.36,
+    "gain_pct": -11.69,
+    "milestone": 0
   },
   "AACI043592|LXCHEM": {
     "account": "Aniket",
     "stock": "LXCHEM",
     "qty": 100,
     "avg": 181.53,
-    "ltp": 152.27,
-    "gain_pct": -16.12,
+    "ltp": 152.86,
+    "gain_pct": -15.79,
     "milestone": 0
   },
   "AACI043592|SIGACHI": {
@@ -215,15 +208,6 @@
     "gain_pct": 17.21,
     "milestone": 15
   },
-  "AACI043592|VMSTMT": {
-    "account": "Aniket",
-    "stock": "VMSTMT",
-    "qty": 1000,
-    "avg": 44.46,
-    "ltp": 38.34,
-    "gain_pct": -13.77,
-    "milestone": 0
-  },
   "AACI043592|BASILIC-SM": {
     "account": "Aniket",
     "stock": "BASILIC-SM",
@@ -233,50 +217,50 @@
     "gain_pct": -31.14,
     "milestone": 0
   },
-  "AACI043592|VEEDOL": {
-    "account": "Aniket",
-    "stock": "VEEDOL",
-    "qty": 5,
-    "avg": 1405.4,
-    "ltp": 1334.2,
-    "gain_pct": -5.07,
-    "milestone": 0
-  },
   "AACI043592|RELIANCE": {
     "account": "Aniket",
     "stock": "RELIANCE",
     "qty": 1,
     "avg": 1187.05,
-    "ltp": 1337.5,
-    "gain_pct": 12.67,
+    "ltp": 1339.6,
+    "gain_pct": 12.85,
     "milestone": 10
   },
-  "AACI043592|FCSSOFT": {
+  "AACI043592|VMSTMT": {
     "account": "Aniket",
-    "stock": "FCSSOFT",
+    "stock": "VMSTMT",
     "qty": 1000,
-    "avg": 1.54,
-    "ltp": 1.37,
-    "gain_pct": -11.04,
+    "avg": 44.46,
+    "ltp": 38.11,
+    "gain_pct": -14.28,
     "milestone": 0
   },
-  "AACI063602|BASILIC-SM": {
-    "account": "Bhumika",
-    "stock": "BASILIC-SM",
-    "qty": 300,
-    "avg": 199.5,
-    "ltp": 136.0,
-    "gain_pct": -31.83,
+  "AACI043592|EASEMYTRIP": {
+    "account": "Aniket",
+    "stock": "EASEMYTRIP",
+    "qty": 1900,
+    "avg": 6.85,
+    "ltp": 5.98,
+    "gain_pct": -12.7,
     "milestone": 0
   },
-  "AACI063602|TEMPSENS": {
-    "account": "Bhumika",
-    "stock": "TEMPSENS",
-    "qty": 50,
-    "avg": 300.0,
-    "ltp": 524.4,
-    "gain_pct": 74.8,
-    "milestone": 70
+  "AACI043592|VEEDOL": {
+    "account": "Aniket",
+    "stock": "VEEDOL",
+    "qty": 5,
+    "avg": 1405.4,
+    "ltp": 1331.3,
+    "gain_pct": -5.27,
+    "milestone": 0
+  },
+  "AACI043592|TCS": {
+    "account": "Aniket",
+    "stock": "TCS",
+    "qty": 12,
+    "avg": 2221.1,
+    "ltp": 2508.4,
+    "gain_pct": 12.94,
+    "milestone": 10
   },
   "AACI063602|SHAREINDIA": {
     "account": "Bhumika",
@@ -292,8 +276,8 @@
     "stock": "SBICARD",
     "qty": 90,
     "avg": 555.92,
-    "ltp": 559.5,
-    "gain_pct": 0.64,
+    "ltp": 562.15,
+    "gain_pct": 1.12,
     "milestone": 0
   },
   "AACI063602|TONBO": {
@@ -301,26 +285,35 @@
     "stock": "TONBO",
     "qty": 225,
     "avg": 1228.65,
-    "ltp": 1512.3,
-    "gain_pct": 23.09,
+    "ltp": 1511.2,
+    "gain_pct": 23.0,
     "milestone": 20
   },
-  "R297279|HDBFS": {
-    "account": "Rakesh Bansal",
-    "stock": "HDBFS",
-    "qty": 84,
-    "avg": 740.0,
-    "ltp": 516.0,
-    "gain_pct": -30.27,
+  "AACI063602|BASILIC-SM": {
+    "account": "Bhumika",
+    "stock": "BASILIC-SM",
+    "qty": 300,
+    "avg": 199.5,
+    "ltp": 136.0,
+    "gain_pct": -31.83,
     "milestone": 0
+  },
+  "AACI063602|TEMPSENS": {
+    "account": "Bhumika",
+    "stock": "TEMPSENS",
+    "qty": 50,
+    "avg": 300.0,
+    "ltp": 525.15,
+    "gain_pct": 75.05,
+    "milestone": 75
   },
   "R297279|CEIGALL": {
     "account": "Rakesh Bansal",
     "stock": "CEIGALL",
     "qty": 37,
     "avg": 401.0,
-    "ltp": 377.0,
-    "gain_pct": -5.99,
+    "ltp": 377.15,
+    "gain_pct": -5.95,
     "milestone": 0
   },
   "R297279|BASILIC-SM": {
@@ -331,6 +324,24 @@
     "ltp": 136.0,
     "gain_pct": 40.21,
     "milestone": 40
+  },
+  "R297279|HDBFS": {
+    "account": "Rakesh Bansal",
+    "stock": "HDBFS",
+    "qty": 84,
+    "avg": 740.0,
+    "ltp": 516.0,
+    "gain_pct": -30.27,
+    "milestone": 0
+  },
+  "AACN450426|ASKAUTOLTD": {
+    "account": "Rakesh bansal HUF",
+    "stock": "ASKAUTOLTD",
+    "qty": 53,
+    "avg": 282.0,
+    "ltp": 611.0,
+    "gain_pct": 116.67,
+    "milestone": 115
   },
   "AACN450426|NTPC": {
     "account": "Rakesh bansal HUF",
@@ -377,15 +388,6 @@
     "gain_pct": 19.66,
     "milestone": 15
   },
-  "AACN450426|ASKAUTOLTD": {
-    "account": "Rakesh bansal HUF",
-    "stock": "ASKAUTOLTD",
-    "qty": 53,
-    "avg": 282.0,
-    "ltp": 611.0,
-    "gain_pct": 116.67,
-    "milestone": 115
-  },
   "AAAC015110|HDBFS": {
     "account": "Kashish Bansal",
     "stock": "HDBFS",
@@ -400,80 +402,35 @@
     "stock": "ATLANTAELE",
     "qty": 250,
     "avg": 1431.8,
-    "ltp": 1423.9,
-    "gain_pct": -0.55,
+    "ltp": 1425.2,
+    "gain_pct": -0.46,
     "milestone": 0
   },
-  "R282962|HERANBA": {
+  "R282962|SIGACHI": {
     "account": "Reena devi",
-    "stock": "HERANBA",
-    "qty": 23,
-    "avg": 643.0,
-    "ltp": 143.72,
-    "gain_pct": -77.65,
+    "stock": "SIGACHI",
+    "qty": 4195,
+    "avg": 0.12,
+    "ltp": 30.51,
+    "gain_pct": 25325.0,
+    "milestone": 25355
+  },
+  "R282962|RHFL-BZ": {
+    "account": "Reena devi",
+    "stock": "RHFL-BZ",
+    "qty": 40,
+    "avg": 1.86,
+    "ltp": 1.53,
+    "gain_pct": -17.74,
     "milestone": 0
-  },
-  "R282962|VARROC": {
-    "account": "Reena devi",
-    "stock": "VARROC",
-    "qty": 15,
-    "avg": 680.75,
-    "ltp": 810.0,
-    "gain_pct": 18.99,
-    "milestone": 15
-  },
-  "R282962|ONMOBILE": {
-    "account": "Reena devi",
-    "stock": "ONMOBILE",
-    "qty": 500,
-    "avg": 61.05,
-    "ltp": 49.96,
-    "gain_pct": -18.17,
-    "milestone": 0
-  },
-  "R282962|HAPPSTMNDS": {
-    "account": "Reena devi",
-    "stock": "HAPPSTMNDS",
-    "qty": 15,
-    "avg": 376.3,
-    "ltp": 307.0,
-    "gain_pct": -18.42,
-    "milestone": 10
-  },
-  "R282962|RBA": {
-    "account": "Reena devi",
-    "stock": "RBA",
-    "qty": 301,
-    "avg": 65.87,
-    "ltp": 89.83,
-    "gain_pct": 36.37,
-    "milestone": 35
-  },
-  "R282962|LICI": {
-    "account": "Reena devi",
-    "stock": "LICI",
-    "qty": 60,
-    "avg": 452.0,
-    "ltp": 402.4,
-    "gain_pct": -10.97,
-    "milestone": 0
-  },
-  "R282962|SUPRIYA": {
-    "account": "Reena devi",
-    "stock": "SUPRIYA",
-    "qty": 55,
-    "avg": 272.0,
-    "ltp": 664.65,
-    "gain_pct": 144.36,
-    "milestone": 140
   },
   "R282962|CEIGALL": {
     "account": "Reena devi",
     "stock": "CEIGALL",
     "qty": 37,
     "avg": 404.0,
-    "ltp": 377.0,
-    "gain_pct": -6.68,
+    "ltp": 377.15,
+    "gain_pct": -6.65,
     "milestone": 0
   },
   "R282962|RPOWER": {
@@ -481,8 +438,44 @@
     "stock": "RPOWER",
     "qty": 187,
     "avg": 24.07,
-    "ltp": 17.4,
-    "gain_pct": -27.71,
+    "ltp": 17.42,
+    "gain_pct": -27.63,
+    "milestone": 0
+  },
+  "R282962|RBA": {
+    "account": "Reena devi",
+    "stock": "RBA",
+    "qty": 301,
+    "avg": 65.87,
+    "ltp": 89.84,
+    "gain_pct": 36.39,
+    "milestone": 35
+  },
+  "R282962|HERANBA": {
+    "account": "Reena devi",
+    "stock": "HERANBA",
+    "qty": 23,
+    "avg": 643.0,
+    "ltp": 143.25,
+    "gain_pct": -77.72,
+    "milestone": 0
+  },
+  "R282962|JIOFIN": {
+    "account": "Reena devi",
+    "stock": "JIOFIN",
+    "qty": 66,
+    "avg": 240.03,
+    "ltp": 219.15,
+    "gain_pct": -8.7,
+    "milestone": 0
+  },
+  "R282962|ADANIGREEN": {
+    "account": "Reena devi",
+    "stock": "ADANIGREEN",
+    "qty": 30,
+    "avg": 2330.0,
+    "ltp": 1224.0,
+    "gain_pct": -47.47,
     "milestone": 0
   },
   "R282962|BAJAJHFL": {
@@ -494,13 +487,58 @@
     "gain_pct": 1.56,
     "milestone": 0
   },
-  "R282962|TTML": {
+  "R282962|WELSPUNLIV": {
     "account": "Reena devi",
-    "stock": "TTML",
-    "qty": 226,
-    "avg": 40.15,
-    "ltp": 32.24,
-    "gain_pct": -19.7,
+    "stock": "WELSPUNLIV",
+    "qty": 123,
+    "avg": 166.04,
+    "ltp": 289.65,
+    "gain_pct": 74.45,
+    "milestone": 75
+  },
+  "R282962|LICI": {
+    "account": "Reena devi",
+    "stock": "LICI",
+    "qty": 60,
+    "avg": 452.0,
+    "ltp": 402.35,
+    "gain_pct": -10.98,
+    "milestone": 0
+  },
+  "R282962|ONMOBILE": {
+    "account": "Reena devi",
+    "stock": "ONMOBILE",
+    "qty": 500,
+    "avg": 61.05,
+    "ltp": 50.08,
+    "gain_pct": -17.97,
+    "milestone": 0
+  },
+  "R282962|HDFCBANK": {
+    "account": "Reena devi",
+    "stock": "HDFCBANK",
+    "qty": 38,
+    "avg": 702.69,
+    "ltp": 861.3,
+    "gain_pct": 22.57,
+    "milestone": 20
+  },
+  "R282962|RELINFRA-BE": {
+    "account": "Reena devi",
+    "stock": "RELINFRA-BE",
+    "qty": 30,
+    "avg": 66.19,
+    "ltp": 59.28,
+    "gain_pct": -10.44,
+    "milestone": 0
+  },
+  "R282962|BAJAJHIND": {
+    "account": "Reena devi",
+    "stock": "BAJAJHIND",
+    "qty": 150,
+    "avg": 18.06,
+    "ltp": 17.51,
+    "gain_pct": -3.05,
     "milestone": 0
   },
   "R282962|HDBFS": {
@@ -512,60 +550,6 @@
     "gain_pct": -27.23,
     "milestone": 0
   },
-  "R282962|EASEMYTRIP": {
-    "account": "Reena devi",
-    "stock": "EASEMYTRIP",
-    "qty": 4160,
-    "avg": 26.44,
-    "ltp": 5.97,
-    "gain_pct": -77.42,
-    "milestone": 0
-  },
-  "R282962|TENNIND": {
-    "account": "Reena devi",
-    "stock": "TENNIND",
-    "qty": 37,
-    "avg": 530.12,
-    "ltp": 449.8,
-    "gain_pct": -15.15,
-    "milestone": 0
-  },
-  "R282962|RHFL-BZ": {
-    "account": "Reena devi",
-    "stock": "RHFL-BZ",
-    "qty": 40,
-    "avg": 1.86,
-    "ltp": 1.5,
-    "gain_pct": -19.35,
-    "milestone": 0
-  },
-  "R282962|WELSPUNLIV": {
-    "account": "Reena devi",
-    "stock": "WELSPUNLIV",
-    "qty": 123,
-    "avg": 166.04,
-    "ltp": 289.45,
-    "gain_pct": 74.33,
-    "milestone": 75
-  },
-  "R282962|SIGACHI": {
-    "account": "Reena devi",
-    "stock": "SIGACHI",
-    "qty": 4195,
-    "avg": 0.12,
-    "ltp": 30.51,
-    "gain_pct": 25325.0,
-    "milestone": 25355
-  },
-  "R282962|ROUTE": {
-    "account": "Reena devi",
-    "stock": "ROUTE",
-    "qty": 50,
-    "avg": 10.0,
-    "ltp": 420.45,
-    "gain_pct": 4104.5,
-    "milestone": 4110
-  },
   "R282962|GRINFRA": {
     "account": "Reena devi",
     "stock": "GRINFRA",
@@ -575,113 +559,113 @@
     "gain_pct": -18.21,
     "milestone": 0
   },
-  "R282962|JIOFIN": {
+  "R282962|TENNIND": {
     "account": "Reena devi",
-    "stock": "JIOFIN",
-    "qty": 66,
-    "avg": 240.03,
-    "ltp": 219.02,
-    "gain_pct": -8.75,
+    "stock": "TENNIND",
+    "qty": 37,
+    "avg": 530.12,
+    "ltp": 449.45,
+    "gain_pct": -15.22,
     "milestone": 0
   },
-  "R282962|ADANIGREEN": {
+  "R282962|HAPPSTMNDS": {
     "account": "Reena devi",
-    "stock": "ADANIGREEN",
-    "qty": 30,
-    "avg": 2330.0,
-    "ltp": 1222.9,
-    "gain_pct": -47.52,
+    "stock": "HAPPSTMNDS",
+    "qty": 15,
+    "avg": 376.3,
+    "ltp": 307.1,
+    "gain_pct": -18.39,
+    "milestone": 10
+  },
+  "R282962|EASEMYTRIP": {
+    "account": "Reena devi",
+    "stock": "EASEMYTRIP",
+    "qty": 4160,
+    "avg": 26.44,
+    "ltp": 5.98,
+    "gain_pct": -77.38,
     "milestone": 0
+  },
+  "R282962|SUPRIYA": {
+    "account": "Reena devi",
+    "stock": "SUPRIYA",
+    "qty": 55,
+    "avg": 272.0,
+    "ltp": 664.85,
+    "gain_pct": 144.43,
+    "milestone": 140
+  },
+  "R282962|TTML": {
+    "account": "Reena devi",
+    "stock": "TTML",
+    "qty": 226,
+    "avg": 40.15,
+    "ltp": 32.25,
+    "gain_pct": -19.68,
+    "milestone": 0
+  },
+  "R282962|ROUTE": {
+    "account": "Reena devi",
+    "stock": "ROUTE",
+    "qty": 50,
+    "avg": 10.0,
+    "ltp": 420.1,
+    "gain_pct": 4101.0,
+    "milestone": 4110
+  },
+  "R282962|VARROC": {
+    "account": "Reena devi",
+    "stock": "VARROC",
+    "qty": 15,
+    "avg": 680.75,
+    "ltp": 810.0,
+    "gain_pct": 18.99,
+    "milestone": 15
   },
   "R282962|CLEAN": {
     "account": "Reena devi",
     "stock": "CLEAN",
     "qty": 20,
     "avg": 756.55,
-    "ltp": 679.6,
-    "gain_pct": -10.17,
+    "ltp": 685.15,
+    "gain_pct": -9.44,
     "milestone": 0
-  },
-  "R282962|BAJAJHIND": {
-    "account": "Reena devi",
-    "stock": "BAJAJHIND",
-    "qty": 150,
-    "avg": 18.06,
-    "ltp": 17.47,
-    "gain_pct": -3.27,
-    "milestone": 0
-  },
-  "R282962|RELINFRA-BE": {
-    "account": "Reena devi",
-    "stock": "RELINFRA-BE",
-    "qty": 30,
-    "avg": 66.19,
-    "ltp": 59.28,
-    "gain_pct": -10.44,
-    "milestone": 0
-  },
-  "R282962|HDFCBANK": {
-    "account": "Reena devi",
-    "stock": "HDFCBANK",
-    "qty": 38,
-    "avg": 702.69,
-    "ltp": 860.3,
-    "gain_pct": 22.43,
-    "milestone": 20
-  },
-  "AAAF368129|ATLANTAELE": {
-    "account": "Rukmani devi",
-    "stock": "ATLANTAELE",
-    "qty": 1,
-    "avg": 1427.0,
-    "ltp": 1423.9,
-    "gain_pct": -0.22,
-    "milestone": 0
-  },
-  "AAAF368129|WELSPUNLIV": {
-    "account": "Rukmani devi",
-    "stock": "WELSPUNLIV",
-    "qty": 200,
-    "avg": 230.0,
-    "ltp": 289.45,
-    "gain_pct": 25.85,
-    "milestone": 25
   },
   "AAAF368129|TTML": {
     "account": "Rukmani devi",
     "stock": "TTML",
     "qty": 100,
     "avg": 108.0,
-    "ltp": 32.24,
-    "gain_pct": -70.15,
+    "ltp": 32.25,
+    "gain_pct": -70.14,
     "milestone": 0
-  },
-  "AAAF368129|IGIL": {
-    "account": "Rukmani devi",
-    "stock": "IGIL",
-    "qty": 640,
-    "avg": 472.57,
-    "ltp": 499.0,
-    "gain_pct": 5.59,
-    "milestone": 5
   },
   "AAAF368129|VIKRAMSOLR": {
     "account": "Rukmani devi",
     "stock": "VIKRAMSOLR",
     "qty": 45,
     "avg": 332.0,
-    "ltp": 140.74,
-    "gain_pct": -57.61,
+    "ltp": 140.99,
+    "gain_pct": -57.53,
     "milestone": 0
   },
-  "AAAF368129|MUKKA-BE": {
+  "AAAF368129|NAZARA": {
     "account": "Rukmani devi",
-    "stock": "MUKKA-BE",
-    "qty": 1168,
-    "avg": 22.94,
-    "ltp": 26.41,
-    "gain_pct": 15.13,
-    "milestone": 15
+    "stock": "NAZARA",
+    "qty": 240,
+    "avg": 302.3,
+    "ltp": 391.15,
+    "gain_pct": 29.39,
+    "milestone": 25
+  },
+  "AAAF368129|IBULLSLTD": {
+    "account": "Rukmani devi",
+    "stock": "IBULLSLTD",
+    "qty": 605,
+    "avg": 30.53,
+    "ltp": 27.41,
+    "gain_pct": -10.22,
+    "milestone": 0
   },
   "AAAF368129|SIGACHI": {
     "account": "Rukmani devi",
@@ -692,32 +676,23 @@
     "gain_pct": 19.65,
     "milestone": 15
   },
-  "AAAF368129|IBULLSLTD": {
+  "AAAF368129|MUKKA-BE": {
     "account": "Rukmani devi",
-    "stock": "IBULLSLTD",
-    "qty": 605,
-    "avg": 30.53,
-    "ltp": 27.42,
-    "gain_pct": -10.19,
-    "milestone": 0
+    "stock": "MUKKA-BE",
+    "qty": 1168,
+    "avg": 22.94,
+    "ltp": 26.46,
+    "gain_pct": 15.34,
+    "milestone": 15
   },
-  "AAAF368129|CEIGALL": {
+  "AAAF368129|IGIL": {
     "account": "Rukmani devi",
-    "stock": "CEIGALL",
-    "qty": 74,
-    "avg": 404.0,
-    "ltp": 377.0,
-    "gain_pct": -6.68,
-    "milestone": 0
-  },
-  "AAAF368129|NAZARA": {
-    "account": "Rukmani devi",
-    "stock": "NAZARA",
-    "qty": 240,
-    "avg": 302.3,
-    "ltp": 390.9,
-    "gain_pct": 29.31,
-    "milestone": 25
+    "stock": "IGIL",
+    "qty": 640,
+    "avg": 472.57,
+    "ltp": 499.1,
+    "gain_pct": 5.61,
+    "milestone": 5
   },
   "AAAF368129|SHAREINDIA": {
     "account": "Rukmani devi",
@@ -727,6 +702,24 @@
     "ltp": 172.97,
     "gain_pct": -9.71,
     "milestone": 0
+  },
+  "AAAF368129|CEIGALL": {
+    "account": "Rukmani devi",
+    "stock": "CEIGALL",
+    "qty": 74,
+    "avg": 404.0,
+    "ltp": 377.15,
+    "gain_pct": -6.65,
+    "milestone": 0
+  },
+  "AAAF368129|WELSPUNLIV": {
+    "account": "Rukmani devi",
+    "stock": "WELSPUNLIV",
+    "qty": 200,
+    "avg": 230.0,
+    "ltp": 289.65,
+    "gain_pct": 25.93,
+    "milestone": 25
   },
   "R597315|HDBFS": {
     "account": "RIYA",
@@ -742,8 +735,8 @@
     "stock": "VIKRAMSOLR",
     "qty": 45,
     "avg": 332.0,
-    "ltp": 140.74,
-    "gain_pct": -57.61,
+    "ltp": 140.99,
+    "gain_pct": -57.53,
     "milestone": 0
   },
   "S54748898|HDBFS": {
@@ -760,107 +753,62 @@
     "stock": "SONACOMS",
     "qty": 50,
     "avg": 842.18,
-    "ltp": 960.25,
-    "gain_pct": 14.02,
+    "ltp": 961.35,
+    "gain_pct": 14.15,
     "milestone": 10
   },
-  "AACI064276|UPL": {
+  "AACI064276|MUKKA-BE": {
     "account": "RAJESH KUMAR",
-    "stock": "UPL",
-    "qty": 100,
-    "avg": 563.03,
-    "ltp": 565.1,
-    "gain_pct": 0.37,
+    "stock": "MUKKA-BE",
+    "qty": 955,
+    "avg": 41.88,
+    "ltp": 26.46,
+    "gain_pct": -36.82,
     "milestone": 0
   },
-  "AACI064276|WELSPUNLIV": {
+  "AACI064276|ANGELONE": {
     "account": "RAJESH KUMAR",
-    "stock": "WELSPUNLIV",
-    "qty": 200,
-    "avg": 162.3,
-    "ltp": 289.45,
-    "gain_pct": 78.34,
-    "milestone": 75
+    "stock": "ANGELONE",
+    "qty": 2362,
+    "avg": 301.1,
+    "ltp": 391.65,
+    "gain_pct": 30.07,
+    "milestone": 30
+  },
+  "AACI064276|BAJAJHFL": {
+    "account": "RAJESH KUMAR",
+    "stock": "BAJAJHFL",
+    "qty": 2750,
+    "avg": 80.2,
+    "ltp": 79.6,
+    "gain_pct": -0.75,
+    "milestone": 0
   },
   "AACI064276|ATLANTAELE": {
     "account": "RAJESH KUMAR",
     "stock": "ATLANTAELE",
     "qty": 17,
     "avg": 1881.7,
-    "ltp": 1423.9,
-    "gain_pct": -24.33,
+    "ltp": 1425.2,
+    "gain_pct": -24.26,
     "milestone": 0
   },
-  "AACI064276|TTML": {
+  "AACI064276|BSOFT": {
     "account": "RAJESH KUMAR",
-    "stock": "TTML",
-    "qty": 350,
-    "avg": 39.75,
-    "ltp": 32.24,
-    "gain_pct": -18.89,
+    "stock": "BSOFT",
+    "qty": 30,
+    "avg": 311.15,
+    "ltp": 292.45,
+    "gain_pct": -6.01,
     "milestone": 0
   },
-  "AACI064276|LICI": {
+  "AACI064276|SYMBIOTEC": {
     "account": "RAJESH KUMAR",
-    "stock": "LICI",
-    "qty": 26,
-    "avg": 423.9,
-    "ltp": 402.4,
-    "gain_pct": -5.07,
-    "milestone": 0
-  },
-  "AACI064276|CENTEXT": {
-    "account": "RAJESH KUMAR",
-    "stock": "CENTEXT",
-    "qty": 1000,
-    "avg": 21.93,
-    "ltp": 16.28,
-    "gain_pct": -25.76,
-    "milestone": 0
-  },
-  "AACI064276|INDIAMART": {
-    "account": "RAJESH KUMAR",
-    "stock": "INDIAMART",
-    "qty": 20,
-    "avg": 4500.0,
-    "ltp": 1548.9,
-    "gain_pct": -65.58,
-    "milestone": 0
-  },
-  "AACI064276|RELIANCE": {
-    "account": "RAJESH KUMAR",
-    "stock": "RELIANCE",
-    "qty": 1,
-    "avg": 1186.75,
-    "ltp": 1337.5,
-    "gain_pct": 12.7,
-    "milestone": 10
-  },
-  "AACI064276|FILATFASH": {
-    "account": "RAJESH KUMAR",
-    "stock": "FILATFASH",
-    "qty": 10000,
-    "avg": 0.9,
-    "ltp": 0.16,
-    "gain_pct": -82.22,
-    "milestone": 5
-  },
-  "AACI064276|GVFILM": {
-    "account": "RAJESH KUMAR",
-    "stock": "GVFILM",
-    "qty": 5000,
-    "avg": 1.3,
-    "ltp": 0.28,
-    "gain_pct": -78.46,
-    "milestone": 0
-  },
-  "AACI064276|VIKRAMSOLR": {
-    "account": "RAJESH KUMAR",
-    "stock": "VIKRAMSOLR",
-    "qty": 400,
-    "avg": 181.62,
-    "ltp": 140.74,
-    "gain_pct": -22.51,
+    "stock": "SYMBIOTEC",
+    "qty": 250,
+    "avg": 1562.61,
+    "ltp": 1537.6,
+    "gain_pct": -1.6,
     "milestone": 0
   },
   "AACI064276|SHAREINDIA": {
@@ -872,76 +820,31 @@
     "gain_pct": -1.05,
     "milestone": 0
   },
-  "AACI064276|KRETTOSYS": {
-    "account": "RAJESH KUMAR",
-    "stock": "KRETTOSYS",
-    "qty": 10800,
-    "avg": 0.93,
-    "ltp": 0.38,
-    "gain_pct": -59.14,
-    "milestone": 0
-  },
-  "AACI064276|BSOFT": {
-    "account": "RAJESH KUMAR",
-    "stock": "BSOFT",
-    "qty": 30,
-    "avg": 311.15,
-    "ltp": 292.55,
-    "gain_pct": -5.98,
-    "milestone": 0
-  },
-  "AACI064276|ANGELONE": {
-    "account": "RAJESH KUMAR",
-    "stock": "ANGELONE",
-    "qty": 2362,
-    "avg": 301.1,
-    "ltp": 391.1,
-    "gain_pct": 29.89,
-    "milestone": 25
-  },
-  "AACI064276|MUKKA-BE": {
-    "account": "RAJESH KUMAR",
-    "stock": "MUKKA-BE",
-    "qty": 955,
-    "avg": 41.88,
-    "ltp": 26.41,
-    "gain_pct": -36.94,
-    "milestone": 0
-  },
   "AACI064276|MTNL": {
     "account": "RAJESH KUMAR",
     "stock": "MTNL",
     "qty": 2001,
     "avg": 26.55,
-    "ltp": 24.55,
-    "gain_pct": -7.53,
+    "ltp": 24.5,
+    "gain_pct": -7.72,
     "milestone": 0
   },
-  "AACI064276|SYMBIOTEC": {
+  "AACI064276|CENTEXT": {
     "account": "RAJESH KUMAR",
-    "stock": "SYMBIOTEC",
-    "qty": 250,
-    "avg": 1562.61,
-    "ltp": 1544.2,
-    "gain_pct": -1.18,
-    "milestone": 0
-  },
-  "AACI064276|SIGACHI": {
-    "account": "RAJESH KUMAR",
-    "stock": "SIGACHI",
+    "stock": "CENTEXT",
     "qty": 1000,
-    "avg": 35.0,
-    "ltp": 30.51,
-    "gain_pct": -12.83,
+    "avg": 21.93,
+    "ltp": 16.28,
+    "gain_pct": -25.76,
     "milestone": 0
   },
-  "AACI064276|NAZARA": {
+  "AACI064276|UPL": {
     "account": "RAJESH KUMAR",
-    "stock": "NAZARA",
-    "qty": 685,
-    "avg": 384.94,
-    "ltp": 390.9,
-    "gain_pct": 1.55,
+    "stock": "UPL",
+    "qty": 100,
+    "avg": 563.03,
+    "ltp": 565.1,
+    "gain_pct": 0.37,
     "milestone": 0
   },
   "AACI064276|SUVIDHAA": {
@@ -953,13 +856,58 @@
     "gain_pct": -46.69,
     "milestone": 0
   },
+  "AACI064276|RBA": {
+    "account": "RAJESH KUMAR",
+    "stock": "RBA",
+    "qty": 500,
+    "avg": 90.17,
+    "ltp": 89.84,
+    "gain_pct": -0.37,
+    "milestone": 0
+  },
   "AACI064276|VIKRAN": {
     "account": "RAJESH KUMAR",
     "stock": "VIKRAN",
     "qty": 5000,
     "avg": 53.4,
-    "ltp": 51.79,
-    "gain_pct": -3.01,
+    "ltp": 51.84,
+    "gain_pct": -2.92,
+    "milestone": 0
+  },
+  "AACI064276|LICI": {
+    "account": "RAJESH KUMAR",
+    "stock": "LICI",
+    "qty": 26,
+    "avg": 423.9,
+    "ltp": 402.35,
+    "gain_pct": -5.08,
+    "milestone": 0
+  },
+  "AACI064276|VIKRAMSOLR": {
+    "account": "RAJESH KUMAR",
+    "stock": "VIKRAMSOLR",
+    "qty": 400,
+    "avg": 181.62,
+    "ltp": 140.99,
+    "gain_pct": -22.37,
+    "milestone": 0
+  },
+  "AACI064276|TTML": {
+    "account": "RAJESH KUMAR",
+    "stock": "TTML",
+    "qty": 350,
+    "avg": 39.75,
+    "ltp": 32.25,
+    "gain_pct": -18.87,
+    "milestone": 0
+  },
+  "AACI064276|SIGACHI": {
+    "account": "RAJESH KUMAR",
+    "stock": "SIGACHI",
+    "qty": 1000,
+    "avg": 35.0,
+    "ltp": 30.51,
+    "gain_pct": -12.83,
     "milestone": 0
   },
   "AACI064276|YESBANK": {
@@ -967,17 +915,62 @@
     "stock": "YESBANK",
     "qty": 2000,
     "avg": 17.92,
-    "ltp": 17.4,
-    "gain_pct": -2.9,
+    "ltp": 17.41,
+    "gain_pct": -2.85,
     "milestone": 0
   },
-  "AACI064276|DRCSYSTEMS": {
+  "AACI064276|KRETTOSYS": {
     "account": "RAJESH KUMAR",
-    "stock": "DRCSYSTEMS",
-    "qty": 30,
-    "avg": 13.64,
-    "ltp": 10.15,
-    "gain_pct": -25.59,
+    "stock": "KRETTOSYS",
+    "qty": 10800,
+    "avg": 0.93,
+    "ltp": 0.38,
+    "gain_pct": -59.14,
+    "milestone": 0
+  },
+  "AACI064276|RELIANCE": {
+    "account": "RAJESH KUMAR",
+    "stock": "RELIANCE",
+    "qty": 1,
+    "avg": 1186.75,
+    "ltp": 1339.6,
+    "gain_pct": 12.88,
+    "milestone": 10
+  },
+  "AACI064276|WELSPUNLIV": {
+    "account": "RAJESH KUMAR",
+    "stock": "WELSPUNLIV",
+    "qty": 200,
+    "avg": 162.3,
+    "ltp": 289.65,
+    "gain_pct": 78.47,
+    "milestone": 75
+  },
+  "AACI064276|INDIAMART": {
+    "account": "RAJESH KUMAR",
+    "stock": "INDIAMART",
+    "qty": 20,
+    "avg": 4500.0,
+    "ltp": 1549.7,
+    "gain_pct": -65.56,
+    "milestone": 0
+  },
+  "AACI064276|NAZARA": {
+    "account": "RAJESH KUMAR",
+    "stock": "NAZARA",
+    "qty": 685,
+    "avg": 384.94,
+    "ltp": 391.15,
+    "gain_pct": 1.61,
+    "milestone": 0
+  },
+  "AACI064276|GVFILM": {
+    "account": "RAJESH KUMAR",
+    "stock": "GVFILM",
+    "qty": 5000,
+    "avg": 1.3,
+    "ltp": 0.28,
+    "gain_pct": -78.46,
     "milestone": 0
   },
   "AACI064276|TONBO": {
@@ -985,44 +978,35 @@
     "stock": "TONBO",
     "qty": 500,
     "avg": 1531.55,
-    "ltp": 1512.3,
-    "gain_pct": -1.26,
+    "ltp": 1511.2,
+    "gain_pct": -1.33,
     "milestone": 0
   },
-  "AACI064276|RBA": {
+  "AACI064276|FILATFASH": {
     "account": "RAJESH KUMAR",
-    "stock": "RBA",
-    "qty": 500,
-    "avg": 90.17,
-    "ltp": 89.83,
-    "gain_pct": -0.38,
-    "milestone": 0
+    "stock": "FILATFASH",
+    "qty": 10000,
+    "avg": 0.9,
+    "ltp": 0.16,
+    "gain_pct": -82.22,
+    "milestone": 5
   },
-  "AACI064276|BAJAJHFL": {
+  "AACI064276|DRCSYSTEMS": {
     "account": "RAJESH KUMAR",
-    "stock": "BAJAJHFL",
-    "qty": 2750,
-    "avg": 80.2,
-    "ltp": 79.6,
-    "gain_pct": -0.75,
+    "stock": "DRCSYSTEMS",
+    "qty": 30,
+    "avg": 13.64,
+    "ltp": 10.05,
+    "gain_pct": -26.32,
     "milestone": 0
-  },
-  "D54745460|TEMPSENS": {
-    "account": "Diksha Bansal",
-    "stock": "TEMPSENS",
-    "qty": 50,
-    "avg": 300.0,
-    "ltp": 524.4,
-    "gain_pct": 74.8,
-    "milestone": 70
   },
   "D54745460|NTPC": {
     "account": "Diksha Bansal",
     "stock": "NTPC",
     "qty": 1,
     "avg": 422.44,
-    "ltp": 325.3,
-    "gain_pct": -22.99,
+    "ltp": 325.65,
+    "gain_pct": -22.91,
     "milestone": 0
   },
   "D54745460|HDBFS": {
@@ -1039,8 +1023,8 @@
     "stock": "VIKRAMSOLR",
     "qty": 45,
     "avg": 332.0,
-    "ltp": 140.74,
-    "gain_pct": -57.61,
+    "ltp": 140.99,
+    "gain_pct": -57.53,
     "milestone": 0
   },
   "D54745460|RBA": {
@@ -1048,17 +1032,26 @@
     "stock": "RBA",
     "qty": 1,
     "avg": 63.02,
-    "ltp": 89.83,
-    "gain_pct": 42.54,
+    "ltp": 89.84,
+    "gain_pct": 42.56,
     "milestone": 40
+  },
+  "D54745460|TEMPSENS": {
+    "account": "Diksha Bansal",
+    "stock": "TEMPSENS",
+    "qty": 50,
+    "avg": 300.0,
+    "ltp": 525.15,
+    "gain_pct": 75.05,
+    "milestone": 75
   },
   "S1136788|RBA": {
     "account": "SANJU DEVI",
     "stock": "RBA",
     "qty": 1,
     "avg": 63.02,
-    "ltp": 89.83,
-    "gain_pct": 42.54,
+    "ltp": 89.84,
+    "gain_pct": 42.56,
     "milestone": 40
   },
   "S1136788|CEIGALL": {
@@ -1066,8 +1059,8 @@
     "stock": "CEIGALL",
     "qty": 37,
     "avg": 401.0,
-    "ltp": 377.0,
-    "gain_pct": -5.99,
+    "ltp": 377.15,
+    "gain_pct": -5.95,
     "milestone": 0
   },
   "S1136788|HDBFS": {
@@ -1077,15 +1070,6 @@
     "avg": 740.0,
     "ltp": 516.0,
     "gain_pct": -30.27,
-    "milestone": 0
-  },
-  "R53517293|HDBFS": {
-    "account": "Rajender Kumar",
-    "stock": "HDBFS",
-    "qty": 109,
-    "avg": 730.19,
-    "ltp": 516.0,
-    "gain_pct": -29.33,
     "milestone": 0
   },
   "R53517293|RELIANCE": {
@@ -1142,13 +1126,22 @@
     "gain_pct": -23.05,
     "milestone": 0
   },
+  "R53517293|HDBFS": {
+    "account": "Rajender Kumar",
+    "stock": "HDBFS",
+    "qty": 109,
+    "avg": 730.19,
+    "ltp": 516.0,
+    "gain_pct": -29.33,
+    "milestone": 0
+  },
   "AACH009422|VIKRAMSOLR": {
     "account": "Narender Garg",
     "stock": "VIKRAMSOLR",
     "qty": 45,
     "avg": 177.8,
-    "ltp": 140.81,
-    "gain_pct": -20.8,
+    "ltp": 140.74,
+    "gain_pct": -20.84,
     "milestone": 0
   },
   "AACH009422|HDBFS": {
@@ -1156,8 +1149,8 @@
     "stock": "HDBFS",
     "qty": 20,
     "avg": 684.85,
-    "ltp": 516.2,
-    "gain_pct": -24.63,
+    "ltp": 516.0,
+    "gain_pct": -24.66,
     "milestone": 0
   },
   "AACH009422|APTUS": {
@@ -1165,7 +1158,7 @@
     "stock": "APTUS",
     "qty": 42,
     "avg": 263.6,
-    "ltp": 182.45,
+    "ltp": 182.44,
     "gain_pct": -30.79,
     "milestone": 0
   },
@@ -1174,8 +1167,8 @@
     "stock": "HDBFS",
     "qty": 20,
     "avg": 573.6,
-    "ltp": 516.2,
-    "gain_pct": -10.01,
+    "ltp": 516.5,
+    "gain_pct": -9.95,
     "milestone": 0
   },
   "AACM885301|RBA": {
@@ -1183,8 +1176,8 @@
     "stock": "RBA",
     "qty": 1,
     "avg": 91.93,
-    "ltp": 89.77,
-    "gain_pct": -2.35,
+    "ltp": 89.84,
+    "gain_pct": -2.27,
     "milestone": 0
   },
   "AACM885301|TRUALT": {
@@ -1192,8 +1185,8 @@
     "stock": "TRUALT",
     "qty": 30,
     "avg": 340.05,
-    "ltp": 311.0,
-    "gain_pct": -8.54,
+    "ltp": 309.9,
+    "gain_pct": -8.87,
     "milestone": 0
   },
   "AACM885301|AFCONS": {
@@ -1201,8 +1194,8 @@
     "stock": "AFCONS",
     "qty": 288,
     "avg": 221.91,
-    "ltp": 226.0,
-    "gain_pct": 1.84,
+    "ltp": 225.87,
+    "gain_pct": 1.78,
     "milestone": 0
   },
   "P63048331|BAJAJHFL": {
@@ -1210,8 +1203,8 @@
     "stock": "BAJAJHFL",
     "qty": 214,
     "avg": 70.0,
-    "ltp": 79.6,
-    "gain_pct": 13.71,
+    "ltp": 79.56,
+    "gain_pct": 13.66,
     "milestone": 10
   },
   "P63048331|HDBFS": {
@@ -1219,17 +1212,8 @@
     "stock": "HDBFS",
     "qty": 20,
     "avg": 740.0,
-    "ltp": 516.2,
-    "gain_pct": -30.24,
-    "milestone": 0
-  },
-  "AACM885810|PCJEWELLER": {
-    "account": "Saroj devi",
-    "stock": "PCJEWELLER",
-    "qty": 1,
-    "avg": 14.54,
-    "ltp": 14.18,
-    "gain_pct": -2.48,
+    "ltp": 516.5,
+    "gain_pct": -30.2,
     "milestone": 0
   },
   "AACM885810|HDBFS": {
@@ -1237,8 +1221,17 @@
     "stock": "HDBFS",
     "qty": 20,
     "avg": 566.0,
-    "ltp": 516.2,
-    "gain_pct": -8.8,
+    "ltp": 516.5,
+    "gain_pct": -8.75,
+    "milestone": 0
+  },
+  "AACM885810|PCJEWELLER": {
+    "account": "Saroj devi",
+    "stock": "PCJEWELLER",
+    "qty": 1,
+    "avg": 14.54,
+    "ltp": 14.16,
+    "gain_pct": -2.61,
     "milestone": 0
   },
   "AACM872342|HDBFS": {
@@ -1246,26 +1239,8 @@
     "stock": "HDBFS",
     "qty": 21,
     "avg": 570.06,
-    "ltp": 516.2,
-    "gain_pct": -9.45,
-    "milestone": 0
-  },
-  "AACM873426|IDEA": {
-    "account": "Rajni Bala",
-    "stock": "IDEA",
-    "qty": 1,
-    "avg": 13.04,
-    "ltp": 11.92,
-    "gain_pct": -8.59,
-    "milestone": 5
-  },
-  "AACM873426|HDBFS": {
-    "account": "Rajni Bala",
-    "stock": "HDBFS",
-    "qty": 20,
-    "avg": 566.0,
-    "ltp": 516.0,
-    "gain_pct": -8.83,
+    "ltp": 516.5,
+    "gain_pct": -9.4,
     "milestone": 0
   },
   "AACM873426|JARO": {
@@ -1273,8 +1248,8 @@
     "stock": "JARO",
     "qty": 16,
     "avg": 393.5,
-    "ltp": 384.2,
-    "gain_pct": -2.36,
+    "ltp": 384.5,
+    "gain_pct": -2.29,
     "milestone": 0
   },
   "AACM873426|TRUALT": {
@@ -1282,17 +1257,26 @@
     "stock": "TRUALT",
     "qty": 30,
     "avg": 339.5,
-    "ltp": 310.55,
-    "gain_pct": -8.53,
+    "ltp": 309.9,
+    "gain_pct": -8.72,
     "milestone": 0
   },
-  "AACM848071|IDEA": {
-    "account": "Baby",
+  "AACM873426|IDEA": {
+    "account": "Rajni Bala",
     "stock": "IDEA",
     "qty": 1,
     "avg": 13.04,
-    "ltp": 11.92,
-    "gain_pct": -8.59,
+    "ltp": 11.91,
+    "gain_pct": -8.67,
+    "milestone": 5
+  },
+  "AACM873426|HDBFS": {
+    "account": "Rajni Bala",
+    "stock": "HDBFS",
+    "qty": 20,
+    "avg": 566.0,
+    "ltp": 516.5,
+    "gain_pct": -8.75,
     "milestone": 0
   },
   "AACM848071|HDBFS": {
@@ -1300,17 +1284,17 @@
     "stock": "HDBFS",
     "qty": 20,
     "avg": 566.4,
-    "ltp": 516.0,
-    "gain_pct": -8.9,
+    "ltp": 516.5,
+    "gain_pct": -8.81,
     "milestone": 0
   },
-  "AACM846943|TRUALT": {
-    "account": "Sandeep Singharia",
-    "stock": "TRUALT",
-    "qty": 29,
-    "avg": 343.61,
-    "ltp": 311.0,
-    "gain_pct": -9.49,
+  "AACM848071|IDEA": {
+    "account": "Baby",
+    "stock": "IDEA",
+    "qty": 1,
+    "avg": 13.04,
+    "ltp": 11.91,
+    "gain_pct": -8.67,
     "milestone": 0
   },
   "AACM846943|MONEYVIEW": {
@@ -1318,8 +1302,8 @@
     "stock": "MONEYVIEW",
     "qty": 444,
     "avg": 59.07,
-    "ltp": 54.01,
-    "gain_pct": -8.57,
+    "ltp": 54.05,
+    "gain_pct": -8.5,
     "milestone": 0
   },
   "AACM846943|IGIL": {
@@ -1327,8 +1311,8 @@
     "stock": "IGIL",
     "qty": 35,
     "avg": 430.56,
-    "ltp": 499.15,
-    "gain_pct": 15.93,
+    "ltp": 498.7,
+    "gain_pct": 15.83,
     "milestone": 15
   },
   "AACM846943|IDEA": {
@@ -1345,8 +1329,17 @@
     "stock": "HDBFS",
     "qty": 20,
     "avg": 569.4,
-    "ltp": 516.2,
-    "gain_pct": -9.34,
+    "ltp": 516.5,
+    "gain_pct": -9.29,
+    "milestone": 0
+  },
+  "AACM846943|TRUALT": {
+    "account": "Sandeep Singharia",
+    "stock": "TRUALT",
+    "qty": 29,
+    "avg": 343.61,
+    "ltp": 309.9,
+    "gain_pct": -9.81,
     "milestone": 0
   },
   "AACM853089|RBA": {
@@ -1354,8 +1347,8 @@
     "stock": "RBA",
     "qty": 1,
     "avg": 90.19,
-    "ltp": 89.77,
-    "gain_pct": -0.47,
+    "ltp": 89.84,
+    "gain_pct": -0.39,
     "milestone": 0
   },
   "AACM853089|IDEA": {
@@ -1372,8 +1365,8 @@
     "stock": "HDBFS",
     "qty": 20,
     "avg": 566.4,
-    "ltp": 516.2,
-    "gain_pct": -8.86,
+    "ltp": 516.5,
+    "gain_pct": -8.81,
     "milestone": 0
   },
   "AAAH788468|HDBFS": {
@@ -1381,44 +1374,17 @@
     "stock": "HDBFS",
     "qty": 58,
     "avg": 569.27,
-    "ltp": 516.0,
-    "gain_pct": -9.36,
+    "ltp": 516.5,
+    "gain_pct": -9.27,
     "milestone": 0
-  },
-  "AAAA932378|MONEYVIEW": {
-    "account": "ATMA RAM",
-    "stock": "MONEYVIEW",
-    "qty": 442,
-    "avg": 34.04,
-    "ltp": 54.01,
-    "gain_pct": 58.67,
-    "milestone": 55
-  },
-  "AAAA932378|BAJAJHFL": {
-    "account": "ATMA RAM",
-    "stock": "BAJAJHFL",
-    "qty": 4,
-    "avg": 83.01,
-    "ltp": 79.6,
-    "gain_pct": -4.11,
-    "milestone": 0
-  },
-  "AAAA932378|ANGELONE": {
-    "account": "ATMA RAM",
-    "stock": "ANGELONE",
-    "qty": 216,
-    "avg": 295.96,
-    "ltp": 391.6,
-    "gain_pct": 32.32,
-    "milestone": 30
   },
   "AAAA932378|HDBFS": {
     "account": "ATMA RAM",
     "stock": "HDBFS",
     "qty": 52,
     "avg": 592.84,
-    "ltp": 516.2,
-    "gain_pct": -12.93,
+    "ltp": 516.5,
+    "gain_pct": -12.88,
     "milestone": 0
   },
   "AAAA932378|TRUALT": {
@@ -1426,8 +1392,35 @@
     "stock": "TRUALT",
     "qty": 30,
     "avg": 496.0,
-    "ltp": 311.0,
-    "gain_pct": -37.3,
+    "ltp": 309.9,
+    "gain_pct": -37.52,
     "milestone": 0
+  },
+  "AAAA932378|MONEYVIEW": {
+    "account": "ATMA RAM",
+    "stock": "MONEYVIEW",
+    "qty": 442,
+    "avg": 34.04,
+    "ltp": 54.05,
+    "gain_pct": 58.78,
+    "milestone": 55
+  },
+  "AAAA932378|BAJAJHFL": {
+    "account": "ATMA RAM",
+    "stock": "BAJAJHFL",
+    "qty": 4,
+    "avg": 83.01,
+    "ltp": 79.56,
+    "gain_pct": -4.16,
+    "milestone": 0
+  },
+  "AAAA932378|ANGELONE": {
+    "account": "ATMA RAM",
+    "stock": "ANGELONE",
+    "qty": 216,
+    "avg": 295.96,
+    "ltp": 391.5,
+    "gain_pct": 32.28,
+    "milestone": 30
   }
 }
