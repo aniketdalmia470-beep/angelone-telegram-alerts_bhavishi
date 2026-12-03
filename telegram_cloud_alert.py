@@ -10,14 +10,14 @@ from collections import defaultdict
 from SmartApi import SmartConnect
 
 # ================= CONFIGURATION =================
-TELEGRAM_BOT_TOKEN = "9166325450:AAH7Zh2oGZ-VBtwlkINngFaZo6PWre-doUM"
-TELEGRAM_CHAT_ID = "1448796295"
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "9166325450:AAH7Zh2oGZ-VBtwlkINngFaZo6PWre-doUM")
+TELEGRAM_CHAT_ID = str(os.environ.get("TELEGRAM_CHAT_ID", "1448796295"))
 STATE_FILE = "holdings_state.json"
-GAIN_STEP_PCT = 5  # Intraday mein har +5% (+5%, +10%, +15%...) up hone par alert bhejega
+GAIN_STEP_PCT = 5
 
-ONEDRIVE_CLIENT_ID = os.environ.get("ONEDRIVE_CLIENT_ID", "").strip().strip('"')
-ONEDRIVE_CLIENT_SECRET = os.environ.get("ONEDRIVE_CLIENT_SECRET", "").strip().strip('"')
-ONEDRIVE_REFRESH_TOKEN = os.environ.get("ONEDRIVE_REFRESH_TOKEN", "").strip().strip('"')
+ONEDRIVE_CLIENT_ID = os.environ.get("ONEDRIVE_CLIENT_ID", "")
+ONEDRIVE_CLIENT_SECRET = os.environ.get("ONEDRIVE_CLIENT_SECRET", "")
+ONEDRIVE_REFRESH_TOKEN = os.environ.get("ONEDRIVE_REFRESH_TOKEN", "")
 ONEDRIVE_FILE_PATH = "Documents/InvestMart_Master_Wealth_Tracker.xlsx"
 
 START_ROW = 7
@@ -405,30 +405,194 @@ def sync_excel_to_onedrive(all_excel_rows):
 
 
 # ================= MAIN EXECUTION =================
+def get_ist_now():
+    return datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
+
+
+def norm_symbol(sym):
+    s = str(sym or "").strip().upper()
+    return s[:-3] if s.endswith("-EQ") else s
+
+
+def send_telegram_alert(message, chat_id=None):
+    target_chat = str(chat_id or TELEGRAM_CHAT_ID)
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    try:
+        requests.post(url, json={"chat_id": target_chat, "text": message, "parse_mode": "HTML"}, timeout=10)
+    except Exception as e:
+        print(f"Telegram send error: {e}")
+
+
+def fetch_single_account(acc):
+    try:
+        obj = SmartConnect(api_key=acc["api_key"], timeout=20)
+        totp = pyotp.TOTP(acc["totp_secret"]).now()
+        session = obj.generateSession(acc["client_code"], acc["pin"], totp)
+        if not session.get("status"):
+            return False, [], session.get("message", "Login failed")
+
+        resp = obj.holding()
+        if not resp.get("status"):
+            return False, [], resp.get("message", "Fetch failed")
+
+        items = []
+        for item in (resp.get("data") or []):
+            settled_qty = int(item.get("quantity", 0) or 0)
+            t1_qty = int(item.get("t1quantity", 0) or item.get("t1Quantity", 0) or 0)
+            qty = settled_qty if (settled_qty > 0 and settled_qty == t1_qty) else (settled_qty + t1_qty)
+            symbol = norm_symbol(item.get("tradingsymbol", ""))
+
+            if qty > 0 and symbol:
+                avg = float(item.get("averageprice", 0.0) or 0.0)
+                ltp = float(item.get("ltp", 0.0) or 0.0)
+                inv = qty * avg
+                cur = qty * ltp
+                gain_pct = round(((ltp - avg) / avg) * 100, 2) if avg > 0 else 0.0
+                curr_milestone = int(gain_pct // GAIN_STEP_PCT) * GAIN_STEP_PCT if gain_pct >= GAIN_STEP_PCT else 0
+
+                items.append({
+                    "stock": symbol,
+                    "qty": qty,
+                    "avg": round(avg, 2),
+                    "ltp": round(ltp, 2),
+                    "invested": round(inv, 2),
+                    "current": round(cur, 2),
+                    "pnl": round(cur - inv, 2),
+                    "gain_pct": gain_pct,
+                    "milestone": curr_milestone,
+                })
+        return True, items, "OK"
+    except Exception as e:
+        return False, [], str(e)
+
+
+def get_onedrive_access_token():
+    if not (ONEDRIVE_CLIENT_ID and ONEDRIVE_CLIENT_SECRET and ONEDRIVE_REFRESH_TOKEN):
+        print("OneDrive skip: One or more ONEDRIVE secrets are empty!")
+        return None
+    url = "https://login.microsoftonline.com/consumers/oauth2/v2.0/token"
+    data = {
+        "client_id": ONEDRIVE_CLIENT_ID,
+        "client_secret": ONEDRIVE_CLIENT_SECRET,
+        "refresh_token": ONEDRIVE_REFRESH_TOKEN,
+        "grant_type": "refresh_token",
+        "scope": "offline_access Files.ReadWrite.All",
+    }
+    try:
+        r = requests.post(url, data=data, timeout=15)
+        js = r.json()
+        if not js.get("access_token"):
+            print(f"OneDrive token error ({r.status_code}): {js}")
+            return None
+        return js.get("access_token")
+    except Exception as e:
+        print(f"OneDrive token request failed: {e}")
+        return None
+
+
+def sync_excel_to_onedrive(all_excel_rows):
+    if not all_excel_rows:
+        return
+
+    token = get_onedrive_access_token()
+    if not token:
+        return
+
+    headers = {"Authorization": f"Bearer {token}"}
+    file_url = f"https://graph.microsoft.com/v1.0/me/drive/root:/{ONEDRIVE_FILE_PATH}:/content"
+
+    dl_resp = requests.get(file_url, headers=headers, timeout=30)
+    if not dl_resp.ok:
+        print(f"OneDrive download error ({dl_resp.status_code}): {dl_resp.text}")
+        return
+
+    wb = openpyxl.load_workbook(io.BytesIO(dl_resp.content))
+
+    total_invested = sum(float(r[6]) for r in all_excel_rows)
+    total_current = sum(float(r[7]) for r in all_excel_rows)
+    total_pnl = sum(float(r[8]) for r in all_excel_rows)
+    ist_time = get_ist_now().strftime("%H:%M:%S")
+
+    total_row = [
+        "TOTAL", "", "", "", "", "",
+        round(total_invested, 2), round(total_current, 2), round(total_pnl, 2), ist_time
+    ]
+
+    sheet = wb["Demat_Holdings_(Equity_ETFs)"]
+    for row in sheet[f"A{START_ROW}:J500"]:
+        for cell in row:
+            cell.value = None
+
+    for r_idx, row_vals in enumerate(all_excel_rows + [total_row], start=START_ROW):
+        for c_idx, val in enumerate(row_vals, start=1):
+            sheet.cell(row=r_idx, column=c_idx, value=val)
+
+    if "Dashboard_Summary" in wb.sheetnames:
+        dash = wb["Dashboard_Summary"]
+        dash["C12"].value = round(total_invested, 2)
+        dash["D12"].value = round(total_current, 2)
+
+        client_names = [acc["account_name"].strip() for acc in ACCOUNTS]
+        stock_data = defaultdict(lambda: defaultdict(int))
+        stock_totals = defaultdict(int)
+        for r in all_excel_rows:
+            stock_data[r[2]][r[0]] += int(r[3])
+            stock_totals[r[2]] += int(r[3])
+
+        for row in dash[f"A{DASH_HEADER_ROW}:AZ500"]:
+            for cell in row:
+                cell.value = None
+
+        matrix_headers = ["Stock/Name", "TOTAL QTY"] + client_names
+        for c_idx, h in enumerate(matrix_headers, start=1):
+            dash.cell(row=DASH_HEADER_ROW, column=c_idx, value=h)
+
+        for r_idx, stock in enumerate(sorted(stock_totals.keys()), start=DASH_START_ROW):
+            dash.cell(row=r_idx, column=1, value=stock)
+            dash.cell(row=r_idx, column=2, value=stock_totals[stock])
+            for c_idx, client in enumerate(client_names, start=3):
+                qty = stock_data[stock].get(client, 0)
+                dash.cell(row=r_idx, column=c_idx, value=(qty if qty > 0 else None))
+
+        dash.column_dimensions["A"].width = 24
+        dash.column_dimensions["B"].width = 16
+        dash.column_dimensions["C"].width = 22
+        dash.column_dimensions["D"].width = 22
+
+    out_stream = io.BytesIO()
+    wb.save(out_stream)
+    wb.close()
+
+    up_headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    }
+    up_resp = requests.put(file_url, headers=up_headers, data=out_stream.getvalue(), timeout=30)
+    print(f"OneDrive upload status ({up_resp.status_code}) at {ist_time} IST")
+
+
 def main():
     print("=== START CLOUD ALERT SCRIPT ===")
     prev_state = {}
     if os.path.exists(STATE_FILE):
         with open(STATE_FILE, "r", encoding="utf-8") as f:
             prev_state = json.load(f)
-    print(f"Loaded prev_state keys: {len(prev_state)}")
+
+    ist_now = get_ist_now()
+    today_str = ist_now.strftime("%Y-%m-%d")
+    ist_time = ist_now.strftime("%H:%M:%S")
+
+    # Anti-duplicate memory (aaj bheje gaye saare alerts ki list)
+    sent_alert_keys = {k for k in prev_state.get("_sent_alert_keys", []) if k.startswith(today_str)}
 
     curr_stocks = {}
     ok_codes = set()
     all_excel_rows = []
-    all_delivery_orders = []
-    ist_now = get_ist_now()
-    ist_time = ist_now.strftime("%H:%M:%S")
-    today_str = ist_now.strftime("%Y-%m-%d")
-
-    prev_date = prev_state.get("_intraday_date", "")
-    is_new_day = (prev_date != today_str)
 
     for acc in ACCOUNTS:
-        ok, items, del_orders, msg = fetch_account_data(acc)
+        ok, items, msg = fetch_single_account(acc)
         if ok:
             ok_codes.add(acc["client_code"])
-            all_delivery_orders.extend(del_orders)
             for x in items:
                 key = f"{acc['client_code']}|{x['stock']}"
                 curr_stocks[key] = {
@@ -437,109 +601,88 @@ def main():
                     "qty": x["qty"],
                     "avg": x["avg"],
                     "ltp": x["ltp"],
-                    "prev_close": x["prev_close"],
-                    "intraday_pct": x["intraday_pct"],
+                    "gain_pct": x["gain_pct"],
                     "milestone": x["milestone"],
                 }
                 all_excel_rows.append([
-                    acc["account_name"].strip(), acc["client_code"].strip(),
-                    x["stock"], x["qty"], x["avg"], x["ltp"],
-                    x["invested"], x["current"], x["pnl"], ist_time
+                    acc["account_name"].strip(),
+                    acc["client_code"].strip(),
+                    x["stock"],
+                    x["qty"],
+                    x["avg"],
+                    x["ltp"],
+                    x["invested"],
+                    x["current"],
+                    x["pnl"],
+                    ist_time
                 ])
         else:
             print(f"FAILED {acc['account_name']}: {msg}")
-        time.sleep(0.5)
+        time.sleep(0.2)
 
-    print(f"Fetched OK accounts: {len(ok_codes)} / {len(ACCOUNTS)} | Active stocks: {len(curr_stocks)} | Orders today: {len(all_delivery_orders)}")
+    print(f"Fetched OK accounts: {len(ok_codes)} / {len(ACCOUNTS)} | Active stocks: {len(curr_stocks)}")
     if not ok_codes:
-        print("EXITING: No accounts fetched!")
         return
 
-    new_update_id = check_telegram_commands(prev_state, curr_stocks)
-
-    if ist_now.minute % 15 < 2:
+    # OneDrive Excel Sync (har 15 minute: 00, 15, 30, 45)
+    if ist_now.minute % 15 < 4:
         sync_excel_to_onedrive(all_excel_rows)
 
-    seen_orders = {oid for oid in prev_state.get("_seen_delivery_orders", []) if oid.startswith(today_str)}
-    order_alerts = []
-    for o in all_delivery_orders:
-        unique_oid = f"{today_str}_{o['client_code']}_{o['orderid']}"
-        if unique_oid not in seen_orders:
-            seen_orders.add(unique_oid)
-            if prev_state:
-                badge = "🟢 <b>DELIVERY BUY EXECUTED</b>" if o["side"] == "BUY" else "🔴 <b>DELIVERY SELL EXECUTED</b>"
-                order_alerts.append(
-                    f"{badge} | {o['account']} | <b>{o['stock']}</b>\n"
-                    f"   Qty: <b>{o['qty']}</b> @ ₹{o['price']}"
-                )
-
     prev_stocks = {k: v for k, v in prev_state.items() if not k.startswith("_")}
-    qty_alerts = []
-    pct_alerts = []
-    alerted_intraday_symbols = set()
+    alerts = []
 
     if prev_stocks:
         for key, info in curr_stocks.items():
             if key not in prev_stocks:
-                qty_alerts.append(f"🟢 <b>HOLDING ADDED</b> | {info['account']} | <b>{info['stock']}</b>: 0 → <b>{info['qty']}</b>")
+                dedup_id = f"{today_str}|BUY|{key}|{info['qty']}"
+                if dedup_id not in sent_alert_keys:
+                    alerts.append(f"🟢 <b>NEW BUY</b> | {info['account']} | <b>{info['stock']}</b>: 0 → <b>{info['qty']}</b>")
+                    sent_alert_keys.add(dedup_id)
             else:
                 old_info = prev_stocks[key]
                 old_qty = int(old_info["qty"])
 
                 if info["qty"] != old_qty:
                     diff = info["qty"] - old_qty
-                    sign = "+" if diff > 0 else ""
-                    qty_alerts.append(f"🔄 <b>QTY CHANGED</b> | {info['account']} | <b>{info['stock']}</b>: {old_qty} → <b>{info['qty']}</b> ({sign}{diff})")
+                    dedup_id = f"{today_str}|QTY|{key}|{old_qty}->{info['qty']}"
+                    if dedup_id not in sent_alert_keys:
+                        alerts.append(f"🔄 <b>QTY CHANGED</b> | {info['account']} | <b>{info['stock']}</b>: {old_qty} → <b>{info['qty']}</b> ({diff:+d})")
+                        sent_alert_keys.add(dedup_id)
 
-                prev_milestone = 0 if is_new_day else int(old_info.get("milestone", 0))
-                curr_milestone = int(info["milestone"])
-
-                if curr_milestone > prev_milestone and curr_milestone >= GAIN_STEP_PCT:
-                    sym_ms_key = f"{info['stock']}_{curr_milestone}"
-                    if sym_ms_key not in alerted_intraday_symbols:
-                        alerted_intraday_symbols.add(sym_ms_key)
-                        pct_alerts.append(
-                            f"🚀 <b>INTRADAY +{curr_milestone}% UP</b> | <b>{info['stock']}</b>\n"
-                            f"   Prev Close: ₹{info['prev_close']} → LTP: <b>₹{info['ltp']}</b> (<b>+{info['intraday_pct']}% Today</b>)"
+                prev_ms = int(old_info.get("milestone", info["milestone"]))
+                curr_ms = int(info["milestone"])
+                if curr_ms > prev_ms and curr_ms >= GAIN_STEP_PCT:
+                    dedup_id = f"{today_str}|PCT|{info['stock']}|{curr_ms}"
+                    if dedup_id not in sent_alert_keys:
+                        alerts.append(
+                            f"🚀 <b>+{curr_ms}% GAIN HIT</b> | {info['account']} | <b>{info['stock']}</b>\n"
+                            f"   Avg: ₹{info['avg']} → LTP: <b>₹{info['ltp']}</b> (<b>+{info['gain_pct']}%</b>)"
                         )
-                else:
-                    info["milestone"] = max(prev_milestone, curr_milestone)
+                        sent_alert_keys.add(dedup_id)
+                info["milestone"] = max(prev_ms, curr_ms)
 
         for key, old_info in prev_stocks.items():
             code = key.split("|")[0]
             if code in ok_codes and key not in curr_stocks:
-                qty_alerts.append(f"🔴 <b>SOLD OUT</b> | {old_info['account']} | <b>{old_info['stock']}</b>: {old_info['qty']} → <b>0</b>")
+                dedup_id = f"{today_str}|SOLD|{key}|{old_info['qty']}->0"
+                if dedup_id not in sent_alert_keys:
+                    alerts.append(f"🔴 <b>SOLD OUT</b> | {old_info['account']} | <b>{old_info['stock']}</b>: {old_info['qty']} → <b>0</b>")
+                    sent_alert_keys.add(dedup_id)
             elif code not in ok_codes:
                 curr_stocks[key] = old_info
 
-    all_alerts = order_alerts + qty_alerts + pct_alerts
-    print(f"Alerts generated: {len(all_alerts)} (Orders: {len(order_alerts)}, Qty: {len(qty_alerts)}, Intraday%: {len(pct_alerts)})")
-    if all_alerts:
-        send_telegram_alert(f"🚨 <b>Portfolio Alert ({ist_now.strftime('%d-%b %I:%M %p')})</b>\n\n" + "\n\n".join(all_alerts))
-
-    sent_slots = {s for s in prev_state.get("_sent_summary_slots", []) if s.startswith(today_str)}
-    if ist_now.weekday() < 5:
-        hhmm = ist_now.hour * 60 + ist_now.minute
-        for slot_key, start_m, end_m, label in [
-            ("09:30_OPEN", 9 * 60 + 30, 9 * 60 + 45, "Market Open Portfolio Snapshot (9:30 AM)"),
-            ("13:00_MID", 13 * 60, 13 * 60 + 15, "Mid-Day Portfolio Snapshot (1:00 PM)"),
-            ("15:35_CLOSE", 15 * 60 + 35, 15 * 60 + 50, "Market Close Portfolio Snapshot (3:35 PM)"),
-        ]:
-            full_slot = f"{today_str}_{slot_key}"
-            if start_m <= hhmm <= end_m and full_slot not in sent_slots:
-                send_telegram_alert(build_portfolio_summary_msg(curr_stocks, label))
-                sent_slots.add(full_slot)
+    if alerts:
+        send_telegram_alert(f"🚨 <b>Portfolio Alert ({ist_now.strftime('%d-%b %I:%M %p')})</b>\n\n" + "\n\n".join(alerts))
 
     final_state = {
-        "_last_update_id": new_update_id,
-        "_intraday_date": today_str,
-        "_sent_summary_slots": sorted(list(sent_slots)),
-        "_seen_delivery_orders": sorted(list(seen_orders)),
+        "_sent_alert_keys": sorted(list(sent_alert_keys)),
     }
     final_state.update(curr_stocks)
 
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(final_state, f, indent=2)
+
+    print(f"Alerts sent: {len(alerts)} | Saved dedup keys: {len(sent_alert_keys)}")
     print("=== END CLOUD ALERT SCRIPT ===")
 
 
