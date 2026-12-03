@@ -649,7 +649,6 @@ def main():
                         alerts.append(f"🔄 <b>QTY CHANGED</b> | {info['account']} | <b>{info['stock']}</b>: {old_qty} → <b>{info['qty']}</b> ({diff:+d})")
                         sent_alert_keys.add(dedup_id)
 
-                # Naya intraday milestone (+5%, +10%, +15% aaj ke prev_close se)
                 prev_ms = 0 if is_new_day else int(old_info.get("milestone", 0))
                 curr_ms = int(info.get("milestone", 0))
 
@@ -665,7 +664,7 @@ def main():
                         sent_alert_keys.add(dedup_id)
 
                 info["milestone"] = max(prev_ms, curr_ms)
-                
+
         for key, old_info in prev_stocks.items():
             code = key.split("|")[0]
             if code in ok_codes and key not in curr_stocks:
@@ -675,7 +674,6 @@ def main():
                     sent_alert_keys.add(dedup_id)
             elif code not in ok_codes:
                 curr_stocks[key] = old_info
-
     if alerts:
         send_telegram_alert(f"🚨 <b>Portfolio Alert ({ist_now.strftime('%d-%b %I:%M %p')})</b>\n\n" + "\n\n".join(alerts))
 
