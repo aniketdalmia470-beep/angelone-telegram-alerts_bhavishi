@@ -630,8 +630,7 @@ def main():
 
     prev_stocks = {k: v for k, v in prev_state.items() if not k.startswith("_")}
     alerts = []
-
-   if prev_stocks:
+if prev_stocks:
         for key, info in curr_stocks.items():
             if key not in prev_stocks:
                 dedup_id = f"{today_str}|BUY|{key}|{info['qty']}"
