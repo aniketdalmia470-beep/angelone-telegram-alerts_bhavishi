@@ -663,8 +663,7 @@ if prev_stocks:
                         sent_alert_keys.add(dedup_id)
 
                 info["milestone"] = max(prev_ms, curr_ms)
-
-        for key, old_info in prev_stocks.items():
+for key, old_info in prev_stocks.items():
             code = key.split("|")[0]
             if code in ok_codes and key not in curr_stocks:
                 dedup_id = f"{today_str}|SOLD|{key}|{old_info['qty']}->0"
@@ -673,9 +672,10 @@ if prev_stocks:
                     sent_alert_keys.add(dedup_id)
             elif code not in ok_codes:
                 curr_stocks[key] = old_info
+
+    # <--- YAHAN 'if alerts:' 4 SPACES PAR HONA CHAHIYE --->
     if alerts:
         send_telegram_alert(f"🚨 <b>Portfolio Alert ({ist_now.strftime('%d-%b %I:%M %p')})</b>\n\n" + "\n\n".join(alerts))
-
     final_state = {
         "_sent_alert_keys": sorted(list(sent_alert_keys)),
     }
