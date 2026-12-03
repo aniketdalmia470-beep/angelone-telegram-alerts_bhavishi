@@ -631,7 +631,7 @@ def main():
     prev_stocks = {k: v for k, v in prev_state.items() if not k.startswith("_")}
     alerts = []
 
-    if prev_stocks:
+   if prev_stocks:
         for key, info in curr_stocks.items():
             if key not in prev_stocks:
                 dedup_id = f"{today_str}|BUY|{key}|{info['qty']}"
@@ -649,18 +649,23 @@ def main():
                         alerts.append(f"🔄 <b>QTY CHANGED</b> | {info['account']} | <b>{info['stock']}</b>: {old_qty} → <b>{info['qty']}</b> ({diff:+d})")
                         sent_alert_keys.add(dedup_id)
 
-                prev_ms = int(old_info.get("milestone", info["milestone"]))
-                curr_ms = int(info["milestone"])
+                # Naya intraday milestone (+5%, +10%, +15% aaj ke prev_close se)
+                prev_ms = 0 if is_new_day else int(old_info.get("milestone", 0))
+                curr_ms = int(info.get("milestone", 0))
+
                 if curr_ms > prev_ms and curr_ms >= GAIN_STEP_PCT:
-                    dedup_id = f"{today_str}|PCT|{info['stock']}|{curr_ms}"
+                    dedup_id = f"{today_str}|INTRADAY_PCT|{info['stock']}|{curr_ms}"
                     if dedup_id not in sent_alert_keys:
+                        prev_close_val = info.get("prev_close", info.get("avg", "N/A"))
+                        intraday_val = info.get("intraday_pct", info.get("gain_pct", 0))
                         alerts.append(
-                            f"🚀 <b>+{curr_ms}% GAIN HIT</b> | {info['account']} | <b>{info['stock']}</b>\n"
-                            f"   Avg: ₹{info['avg']} → LTP: <b>₹{info['ltp']}</b> (<b>+{info['gain_pct']}%</b>)"
+                            f"🚀 <b>INTRADAY +{curr_ms}% UP</b> | <b>{info['stock']}</b>\n"
+                            f"   Prev Close: ₹{prev_close_val} → LTP: <b>₹{info['ltp']}</b> (<b>+{intraday_val}% Today</b>)"
                         )
                         sent_alert_keys.add(dedup_id)
-                info["milestone"] = max(prev_ms, curr_ms)
 
+                info["milestone"] = max(prev_ms, curr_ms)
+                
         for key, old_info in prev_stocks.items():
             code = key.split("|")[0]
             if code in ok_codes and key not in curr_stocks:
