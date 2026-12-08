@@ -10,7 +10,7 @@ from collections import defaultdict
 from SmartApi import SmartConnect
 
 # ================= CONFIGURATION =================
-TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "9166325450:AAEZRaYqEeZrmNnh0l8BkXGh6h6TR0AerEQ")
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "9166325450:AAGAnFvShPmyH5uxzVjJvKOaJpzJ1gk55k8")
 TELEGRAM_CHAT_ID = str(os.environ.get("TELEGRAM_CHAT_ID", "1448796295"))
 STATE_FILE = "holdings_state.json"
 GAIN_STEP_PCT = 5
