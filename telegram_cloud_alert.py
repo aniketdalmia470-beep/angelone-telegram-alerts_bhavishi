@@ -299,3 +299,77 @@ def get_onedrive_access_token():
     except Exception as e:
         print(f"OneDrive token request failed: {e}")
         return None
+
+
+def sync_excel_to_onedrive(all_excel_rows):
+    if not all_excel_rows:
+        return
+
+    token = get_onedrive_access_token()
+    if not token:
+        return
+
+    headers = {"Authorization": f"Bearer {token}"}
+    file_url = f"https://graph.microsoft.com/v1.0/me/drive/root:/{ONEDRIVE_FILE_PATH}:/content"
+
+    dl_resp = requests.get(file_url, headers=headers, timeout=30)
+    if not dl_resp.ok:
+        print(f"OneDrive download failed ({dl_resp.status_code}): {dl_resp.text}")
+        return
+
+    wb = openpyxl.load_workbook(io.BytesIO(dl_resp.content))
+
+    total_invested = sum(float(r[6]) for r in all_excel_rows)
+    total_current = sum(float(r[7]) for r in all_excel_rows)
+    total_pnl = sum(float(r[8]) for r in all_excel_rows)
+    ist_time = get_ist_now().strftime("%H:%M:%S")
+
+    total_row = [
+        "TOTAL", "", "", "", "", "",
+        round(total_invested, 2), round(total_current, 2), round(total_pnl, 2), ist_time
+    ]
+
+    sheet = wb["Demat_Holdings_(Equity_ETFs)"]
+    for row in sheet[f"A{START_ROW}:J500"]:
+        for cell in row:
+            cell.value = None
+
+    for r_idx, row_vals in enumerate(all_excel_rows + [total_row], start=START_ROW):
+        for c_idx, val in enumerate(row_vals, start=1):
+            sheet.cell(row=r_idx, column=c_idx, value=val)
+
+    if "Dashboard_Summary" in wb.sheetnames:
+        dash = wb["Dashboard_Summary"]
+        dash["C12"].value = round(total_invested, 2)
+        dash["D12"].value = round(total_current, 2)
+
+        client_names = [acc["account_name"].strip() for acc in ACCOUNTS]
+        stock_data = defaultdict(lambda: defaultdict(int))
+        stock_totals = defaultdict(int)
+        for r in all_excel_rows:
+            stock_data[r[2]][r[0]] += int(r[3])
+            stock_totals[r[2]] += int(r[3])
+
+        for row in dash[f"A{DASH_HEADER_ROW}:AZ500"]:
+            for cell in row:
+                cell.value = None
+
+        matrix_headers = ["Stock/Name", "TOTAL QTY"] + client_names
+        for c_idx, h in enumerate(matrix_headers, start=1):
+            dash.cell(row=DASH_HEADER_ROW, column=c_idx, value=h)
+
+        for r_idx, stock in enumerate(sorted(stock_totals.keys()), start=DASH_START_ROW):
+            dash.cell(row=r_idx, column=1, value=stock)
+            dash.cell(row=r_idx, column=2, value=stock_totals[stock])
+            for c_idx, client in enumerate(client_names, start=3):
+                qty = stock_data[stock].get(client, 0)
+                dash.cell(row=r_idx, column=c_idx, value=(qty if qty > 0 else None))
+
+        dash.column_dimensions["A"].width = 24
+        dash.column_dimensions["B"].width = 16
+        dash.column_dimensions["C"].width = 22
+        dash.column_dimensions["D"].width = 22
+
+    out_stream = io.BytesIO()
+    wb.save(out_stream)
+    wb.close()
